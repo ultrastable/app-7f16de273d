@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Street Cleanup Signup</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            padding: 0;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        h1, h2 {
+            color: #444;
+        }
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"] {
+            width: calc(100% - 22px);
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        button {
+            background-color: #007BFF;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .participant-list {
+            margin-top: 20px;
+        }
+        .participant {
+            background-color: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+    </style>
+<meta name="description" content="Monthly Street Cleanup Signup Sign Up Name: Email: Submit Participants"><meta property="og:title" content="Street Cleanup Signup"><meta property="og:type" content="website"><meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#111111" media="(prefers-color-scheme: dark)"></head>
+<body>
+    <h1>Monthly Street Cleanup Signup</h1>
+    <form id="signupForm">
+        <h2>Sign Up</h2>
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+        <button type="submit">Submit</button>
+    </form>
+    <div class="participant-list" id="participantList">
+        <h2>Participants</h2>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('signupForm');
+            const participantList = document.getElementById('participantList');
+
+            let participants = [];
+            try {
+                const savedData = localStorage.getItem('participants');
+                if (savedData) {
+                    participants = JSON.parse(savedData);
+                }
+            } catch (e) {
+                console.error('Failed to load participants from localStorage:', e);
+            }
+
+            function renderParticipants() {
+                participantList.innerHTML = '<h2>Participants</h2>';
+                participants.forEach(participant => {
+                    const participantDiv = document.createElement('div');
+                    participantDiv.className = 'participant';
+                    participantDiv.textContent = `${participant.name} - ${participant.email}`;
+                    participantList.appendChild(participantDiv);
+                });
+            }
+
+            form.addEventListener('submit', (event) => {
+                event.preventDefault();
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+
+                participants.push({ name, email });
+                try {
+                    localStorage.setItem('participants', JSON.stringify(participants));
+                } catch (e) {
+                    console.error('Failed to save participants to localStorage:', e);
+                }
+
+                form.reset();
+                renderParticipants();
+            });
+
+            renderParticipants();
+        });
+    </script>
+</body>
+</html>
